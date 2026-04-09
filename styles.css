@@ -1,0 +1,126 @@
+.feature-page {
+  padding: 40px 20px;
+  background-color: #fdfaf5;
+  min-height: 100vh;
+  position: relative;
+}
+
+.page-back {
+  text-decoration: none;
+  color: #d35400;
+  font-weight: bold;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+/* Horizontal Scrollable Container */
+.timeline-wrapper {
+  position: relative;
+  margin-top: 80px;
+  padding: 20px 0;
+}
+
+/* Step 3: The Horizontal Connector Line */
+.timeline-line {
+  position: absolute;
+  top: 30px; /* Aligned with the dots */
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #e0d5c1;
+  z-index: 1;
+}
+
+.timeline-container {
+  display: flex;
+  overflow-x: auto;
+  gap: 60px;
+  padding: 0 50px 40px 50px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #d35400 transparent;
+}
+
+/* Hide scrollbar for cleaner look in Chrome/Safari */
+.timeline-container::-webkit-scrollbar {
+  height: 6px;
+}
+.timeline-container::-webkit-scrollbar-thumb {
+  background: #d35400;
+  border-radius: 10px;
+}
+
+.timeline-node {
+  flex: 0 0 280px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* The "Dot" */
+.node-dot {
+  width: 24px;
+  height: 24px;
+  background: #d35400;
+  border: 4px solid #fdfaf5;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  box-shadow: 0 0 0 2px #d35400;
+}
+
+.node-content {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  text-align: center;
+  width: 100%;
+}
+
+.node-year {
+  display: block;
+  font-weight: 800;
+  color: #d35400;
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+
+.node-era {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: #7f8c8d;
+  margin-bottom: 15px;
+}
+
+.node-dish-icon {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.node-dish-name {
+  margin: 5px 0;
+  color: #2c3e50;
+}
+
+.node-desc {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #555;
+}
+
+.mobile-hint {
+  text-align: center;
+  font-style: italic;
+  color: #999;
+  margin-top: 20px;
+}
+
+/* Vertical Adjustment for Mobile if needed */
+@media (max-width: 600px) {
+    .timeline-node {
+        flex: 0 0 80%; /* Show most of the card on mobile */
+    }
+}
